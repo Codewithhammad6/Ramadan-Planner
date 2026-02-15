@@ -9,6 +9,7 @@ const navItems = [
   { path: "/reflection", label: "Reflection", icon: BookOpen },
   { path: "/checklist", label: "Spiritual Checklist", icon: CheckSquare },
   { path: "/habits", label: "Self Control", icon: Shield },
+  { path: "/night", label: "Night Plain", icon: Moon },
 ];
 
 const DateNav: React.FC = () => {

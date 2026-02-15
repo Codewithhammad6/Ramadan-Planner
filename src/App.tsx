@@ -11,6 +11,7 @@ import Reflection from "./pages/Reflection";
 import SpiritualChecklist from "./pages/SpiritualChecklist";
 import HabitsPage from "./pages/HabitsPage";
 import NotFound from "./pages/NotFound";
+import NightPage from "./pages/NightPage";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
               <Route path="/reflection" element={<Reflection />} />
               <Route path="/checklist" element={<SpiritualChecklist />} />
               <Route path="/habits" element={<HabitsPage />} />
+              <Route path="/night" element={<NightPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AppLayout>
