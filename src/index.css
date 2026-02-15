@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 80 25% 96%;
+    --foreground: 150 30% 12%;
+
+    --card: 80 20% 99%;
+    --card-foreground: 150 30% 12%;
+
+    --popover: 80 20% 99%;
+    --popover-foreground: 150 30% 12%;
+
+    --primary: 152 55% 28%;
+    --primary-foreground: 80 30% 97%;
+
+    --secondary: 80 20% 92%;
+    --secondary-foreground: 150 30% 18%;
+
+    --muted: 80 15% 93%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 43 80% 52%;
+    --accent-foreground: 150 40% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 152 55% 28%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 152 40% 18%;
+    --sidebar-foreground: 80 20% 92%;
+    --sidebar-primary: 43 80% 52%;
+    --sidebar-primary-foreground: 150 40% 10%;
+    --sidebar-accent: 152 35% 24%;
+    --sidebar-accent-foreground: 80 20% 95%;
+    --sidebar-border: 152 30% 25%;
+    --sidebar-ring: 43 80% 52%;
+
+    --gold: 43 80% 52%;
+    --gold-light: 43 70% 70%;
+    --emerald-light: 152 40% 85%;
+    --emerald-glow: 152 60% 40%;
+    --progress-bg: 150 15% 90%;
+    --progress-fill: 152 55% 35%;
+    --gradient-hero: linear-gradient(135deg, hsl(152 55% 28%), hsl(152 40% 18%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 80% 52%), hsl(35 85% 45%));
+    --gradient-card: linear-gradient(145deg, hsl(80 20% 99%), hsl(80 25% 96%));
+    --shadow-card: 0 2px 16px -4px hsl(152 30% 20% / 0.08);
+    --shadow-elevated: 0 8px 30px -8px hsl(152 30% 20% / 0.15);
+  }
+
+  .dark {
+    --background: 152 30% 7%;
+    --foreground: 80 15% 92%;
+
+    --card: 152 25% 11%;
+    --card-foreground: 80 15% 92%;
+
+    --popover: 152 25% 11%;
+    --popover-foreground: 80 15% 92%;
+
+    --primary: 152 50% 45%;
+    --primary-foreground: 152 30% 7%;
+
+    --secondary: 152 20% 16%;
+    --secondary-foreground: 80 15% 88%;
+
+    --muted: 152 15% 18%;
+    --muted-foreground: 80 10% 55%;
+
+    --accent: 43 75% 55%;
+    --accent-foreground: 152 30% 7%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 152 15% 20%;
+    --input: 152 15% 20%;
+    --ring: 152 50% 45%;
+
+    --sidebar-background: 152 30% 5%;
+    --sidebar-foreground: 80 15% 88%;
+    --sidebar-primary: 43 75% 55%;
+    --sidebar-primary-foreground: 152 30% 7%;
+    --sidebar-accent: 152 25% 12%;
+    --sidebar-accent-foreground: 80 15% 92%;
+    --sidebar-border: 152 20% 15%;
+    --sidebar-ring: 43 75% 55%;
+
+    --gold: 43 75% 55%;
+    --gold-light: 43 60% 35%;
+    --emerald-light: 152 25% 18%;
+    --emerald-glow: 152 50% 45%;
+    --progress-bg: 152 15% 18%;
+    --progress-fill: 152 50% 45%;
+    --gradient-hero: linear-gradient(135deg, hsl(152 50% 45%), hsl(152 30% 25%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 75% 55%), hsl(35 80% 40%));
+    --gradient-card: linear-gradient(145deg, hsl(152 25% 11%), hsl(152 25% 9%));
+    --shadow-card: 0 2px 16px -4px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Amiri', serif;
+  }
+}
+
+@layer components {
+  .card-islamic {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    @apply rounded-xl border border-border p-5 transition-all duration-300;
+  }
+  .card-islamic:hover {
+    box-shadow: var(--shadow-elevated);
+    @apply -translate-y-0.5;
+  }
+  .progress-bar-container {
+    @apply w-full rounded-full overflow-hidden;
+    background: hsl(var(--progress-bg));
+    height: 10px;
+  }
+  .progress-bar-fill {
+    background: var(--gradient-hero);
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+  .gold-accent {
+    color: hsl(var(--gold));
+  }
+  .gold-gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200;
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-link:hover, .sidebar-link.active {
+    background: hsl(var(--sidebar-accent));
+    color: hsl(var(--sidebar-accent-foreground));
+  }
+  .sidebar-link.active {
+    border-left: 3px solid hsl(var(--sidebar-primary));
+  }
+  .checkbox-islamic {
+    @apply w-5 h-5 rounded border-2 cursor-pointer transition-all duration-200 appearance-none flex-shrink-0;
+    border-color: hsl(var(--primary));
+  }
+  .checkbox-islamic:checked {
+    background: var(--gradient-hero);
+    border-color: hsl(var(--primary));
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px;
+  }
+  .input-islamic {
+    @apply w-full rounded-lg border border-border bg-card px-4 py-2.5 text-sm transition-all duration-200;
+  }
+  .input-islamic:focus {
+    @apply outline-none ring-2;
+    ring-color: hsl(var(--primary) / 0.3);
+    border-color: hsl(var(--primary));
+  }
+  .textarea-islamic {
+    @apply w-full rounded-lg border border-border bg-card px-4 py-3 text-sm transition-all duration-200 resize-y min-h-[100px];
+  }
+  .textarea-islamic:focus {
+    @apply outline-none ring-2;
+    ring-color: hsl(var(--primary) / 0.3);
+    border-color: hsl(var(--primary));
+  }
+  .btn-primary {
+    background: var(--gradient-hero);
+    @apply text-primary-foreground px-5 py-2.5 rounded-lg font-medium text-sm transition-all duration-200;
+  }
+  .btn-primary:hover {
+    @apply opacity-90 shadow-lg;
+  }
+  .btn-counter {
+    @apply w-9 h-9 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .btn-counter:hover {
+    @apply scale-110;
+  }
+  .stat-card {
+    @apply card-islamic text-center;
+  }
+  .emaan-option {
+    @apply px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 border;
+    border-color: hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+  }
+  .emaan-option.selected {
+    background: var(--gradient-hero);
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+  }
+  .animate-delay-1 { animation-delay: 0.05s; }
+  .animate-delay-2 { animation-delay: 0.1s; }
+  .animate-delay-3 { animation-delay: 0.15s; }
+  .animate-delay-4 { animation-delay: 0.2s; }
+}
