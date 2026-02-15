@@ -21,6 +21,7 @@ const Dashboard: React.FC = () => {
         <img src={heroImage} alt="Ramadan" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/70 to-foreground/30" />
         <div className="relative z-10 h-full flex flex-col justify-center p-6 md:p-8">
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-primary-foreground">From Hammad Chaudhary</h1>
           <h1 className="font-serif text-2xl md:text-3xl font-bold text-primary-foreground">Ramadan Mubarak</h1>
           <p className="text-primary-foreground/80 text-sm mt-1">{dateDisplay}</p>
         </div>
