@@ -18,7 +18,7 @@ const DateNav: React.FC = () => {
   const dateDisplay = currentDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
   // Define the date boundaries (18 Feb - 19 March 2026)
-  const startDate = new Date(2026, 1, 18); // February 18, 2026 (month is 0-indexed, so 1 = February)
+  const startDate = new Date(2026, 1, 19); // February 18, 2026 (month is 0-indexed, so 1 = February)
   const endDate = new Date(2026, 2, 19);   // March 19, 2026 (month is 0-indexed, so 2 = March)
   
   // Create copies of current date for comparison
